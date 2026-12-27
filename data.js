@@ -998,5 +998,5 @@ DATA.prompts.forEach(p => p.text = p.text.replace(/\n/, () => '\n\n' + askText(A
 // 발표 슬라이드 최종본 주소. 비우면 "준비 중" 화면이 나온다.
 const SLIDES_URL = 'slides/';
 // 작품 나누기: 구글 시트에서 배포한 웹 앱 주소(…/exec)를 넣으면 열린다
-const WORKS_URL = '';
+const WORKS_URL = 'https://script.google.com/macros/s/AKfycbyhkRl04glCdM4FUfqgYoDsy_-TNqsj4ECXCuvPsMx58cr-F-GaXrzQGKEFO9-DTW1Cfg/exec';
 const SITE_URL = 'https://ejun2200.github.io/vibe/';
