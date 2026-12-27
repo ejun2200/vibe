@@ -11,6 +11,7 @@ addEventListener('resize', fit); fit();
 
 // ── 넘기기: 한 번 누르면 한 장. 장 안의 .s 요소는 저절로 차례차례 나온다
 slides.forEach(s => s.querySelectorAll('.s').forEach((p, i) => p.style.setProperty('--i', i)));
+const JOIN = slides.findIndex(s => s.querySelector('.join9')) + 1; // 이 장 다음부터 짧은 주소를 왼쪽 아래에 계속 띄운다
 function go(n) {
   n = Math.max(1, Math.min(LAST, n)); typeReset(n, n < cur);
   deck.style.setProperty('--from', n < cur ? '-46px' : '46px');
@@ -18,6 +19,7 @@ function go(n) {
   slides.forEach((s, i) => { const on = i === n - 1; s.classList.toggle('cur', on); s.inert = !on; });
   $('#bar i').style.width = n / LAST * 100 + '%';
   $('#no').textContent = `${n} / ${LAST}`; $('#prev').disabled = n === 1; $('#next').disabled = n === LAST;
+  $('#join').hidden = n <= JOIN;
   const d = slides[n - 1].dataset;
   $('#nt').textContent = `${+d.min ? d.min + '분' : '앞 미션 시간에 포함'} · 여기까지 ${d.sum}분`;
   $('#nm').textContent = slides[n - 1].querySelector('template').content.textContent;
