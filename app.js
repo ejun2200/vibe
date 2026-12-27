@@ -211,10 +211,10 @@ async function say(b) {
 }
 function draw() { drawWork(); drawFaq(); drawQna(); drawBoard(); status(); }
 function route() {
-  const id = ['slides', 'example-work', 'example-faq', 'example-qna', 'example-board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+  const id = ['slides', 'share', 'example-work', 'example-faq', 'example-qna', 'example-board'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
   $$('main>section').forEach(s => s.hidden = s.id !== 's-' + id);
-  $$('nav a').forEach(a => a.getAttribute('href') === (id === 'slides' ? '#slides' : '#start') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  document.body.classList.toggle('cbon', id === 'example-board'); showSlides(id === 'slides');
+  $$('nav a').forEach(a => a.getAttribute('href') === (['slides', 'share'].includes(id) ? '#' + id : '#start') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  document.body.classList.toggle('cbon', id === 'example-board'); showSlides(id === 'slides'); showWorks(id === 'share');
   document.body.classList.toggle('qon', id === 'example-qna');
   if (id === 'example-qna') { drawQna(); spin(); } else if (reader.open) reader.close();
   if (id === 'example-board') { $('#board').innerHTML = ''; drawBoard(); }
@@ -390,10 +390,4 @@ function showSlides(on) {
   if (!on) return b.replaceChildren();
   const f = document.createElement('iframe'); f.src = SLIDES_URL; f.title = '발표 슬라이드'; f.allow = 'autoplay; fullscreen; clipboard-write'; f.onload = () => f.contentWindow.focus(); b.append(f);
 }
-draw(); route(); connect().catch(boardOpen);
-
-// 새 버전이 게시되어도 쓰던 양식은 되살린다
-const hot = window.claude?.hot;
-hot?.snapshot?.(() => form ? {...form, values: formValues()} : {});
-const back = s => { if (s?.kind === 'ask') { ask = s.values; openAsk(ask.id, true); } else if (s?.kind === 'own') openOwn(); else if (s?.kind) openForm(s.kind, s.id, s.values); };
-hot?.ready ? hot.ready(back) : back(hot?.data);
+const start = () => { draw(); route(); connect().catch(boardOpen); };
