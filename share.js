@@ -40,7 +40,7 @@ $('#wform').addEventListener('submit', async e => {
   if (!url) return f.url.focus();
   b.disabled = true; b.textContent = '올리는 중';
   try {
-    const v = await worksCall({act: 'add', name: '참가자', title: f.title2.value, url, code: '0000'}); // 이름과 입장 번호는 묻지 않는다. 시트 코드가 받는 기본값을 보낸다
+    const v = await worksCall({act: 'add', title: f.title2.value, url, ...(works.code && {name: '참가자', code: '0000'})}); // 뒤의 둘은 예전 시트 코드에만 필요하다
 
     keep('works-mine', {...worksMine(), [v.mine.id]: v.mine.key});
     works = v; worksBusy = false; f.url.value = f.title2.value = ''; drawWorks(); toast('작품을 올렸어요');
@@ -56,6 +56,8 @@ document.addEventListener('click', async e => {
   catch (x) { b.disabled = false; b.textContent = '지우기'; toast(x.said ? x.message : '지우지 못했어요. 다시 눌러 주세요'); }
 });
 
+// 클로드 안에서는 구글 시트에 닿지 못하므로 메뉴가 곧바로 연수 사이트의 입력 칸을 연다
+if (window.claude) $$('a[href="#share"]').forEach(a => { a.href = SITE_URL + '#share'; a.target = '_blank'; a.rel = 'noopener'; });
 start();
 
 // 새 버전이 게시되어도 쓰던 양식은 되살린다
