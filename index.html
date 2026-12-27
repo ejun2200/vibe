@@ -34,8 +34,8 @@
   <details class="glass"><summary>링크로 나누기</summary><div class="body"><ol class="share"><li><b>⋯ 누르고 공유 고르기</b><span>웹앱 이름 옆 점 세 개를 누르면 “공유”가 있어요. 파일로 받으려면 “내보내기”를 눌러요.</span></li><li><b>볼 사람 고르기</b><span>초대한 사람만 고르면 받은 사람이 클로드에 로그인해야 열려요. 로그인 창이 뜨는 것이 정상이에요. 링크가 있는 누구나로 고르면 대부분 로그인 없이 열려요.</span></li><li><b>링크 복사해 보내기</b><span>개인정보나 업무정보가 있으면 공유하지 말고 나만 보세요.</span></li><li><b>고치고 싶을 때</b><span>같은 대화창에서 부탁하면 링크는 그대로이고 내용만 바뀌어요.</span></li></ol><a class="btn main" href="#share">작품 나누기에 올리기</a></div></details></section>
  <div id="move"><button type="button" class="btn" data-move="-1">← 이전</button><a class="btn" id="toClaude" target="_blank" rel="noopener" href="https://claude.com/download">클로드 앱 받기</a><button type="button" class="btn main" data-move="1">다음 →</button></div>
 </section>
-<section id="s-share" hidden><h1>작품 나누기</h1><p class="lead">클로드에서 복사한 공유 링크만 붙여넣으면 돼요.</p>
- <form id="wform" class="glass" hidden autocomplete="off"><div class="fields"><label>이름 또는 별명<input name="wname" maxlength="20" required></label><label>사이트 이름<input name="title2" maxlength="40" required placeholder="예: 우리 팀 민원비서"></label><label class="full">클로드 링크<input name="url" inputmode="url" required placeholder="https://claude.ai/…"></label><label id="wcodeBox">입장 번호<input name="code" inputmode="numeric" maxlength="20"></label></div>
+<section id="s-share" hidden><h1>작품 나누기</h1>
+ <form id="wform" class="glass" hidden autocomplete="off"><div class="fields"><label>제목<input name="title2" maxlength="40" required placeholder="예: 우리 팀 민원비서"></label><label>클로드 링크<input name="url" inputmode="url" required placeholder="https://claude.ai/…"></label></div>
  <p id="werr" role="alert"></p><div class="wgo"><button class="btn main">올리기</button><p>공유에서 <b>링크가 있는 누구나</b>를 골라야 다른 분도 열려요. 지어낸 내용이나 공개 자료로 만든 것만 올려 주세요.</p></div></form>
  <div id="wsay" role="status"></div><p id="wcount"></p><div id="wlist"></div></section>
 <section id="s-slides" hidden><h1>웹 슬라이드</h1><div id="slide" class="glass"><h2>최종본을 준비하고 있어요</h2><p class="muted">완성되면 여기에서 바로 열 수 있어요.</p><a class="btn" href="#start">실습 먼저 시작하기</a></div></section>

@@ -13,11 +13,11 @@ const worksMine = () => read('works-mine', {});
 function drawWorks() {
   const form = $('#wform'), list = $('#wlist'), key = JSON.stringify([works, worksMine()]);
   if (!works || key === worksSeen) return; worksSeen = key;
-  form.hidden = !works.open; $('#wcodeBox').hidden = !works.code;
+  form.hidden = !works.open;
   $('#wsay').textContent = works.open ? '' : works.shown ? '작품 받기가 끝났어요. 올라온 작품은 볼 수 있어요.' : '지금은 작품 나누기를 닫아 두었어요.';
   $('#wcount').textContent = works.items.length ? `모인 작품 ${works.items.length}개` : '';
   const mine = worksMine(), tie = s => TIES[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % TIES.length];
-  list.innerHTML = works.items.map(x => `<article><svg viewBox="0 0 32 42" width="64" height="84" shape-rendering="crispEdges" style="--tie:${tie(x.id)}" aria-hidden="true"><use href="#buddy-work"/></svg><div><h2>${esc(x.title)}</h2><p>${esc(x.name)}</p><div class="row"><a class="btn main" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">열어 보기</a>${mine[x.id] ? `<button type="button" class="btn del" data-wdel="${esc(x.id)}">지우기</button>` : ''}</div></div></article>`).join('') || (works.open ? '<p class="empty">첫 작품을 올려 주세요</p>' : '');
+  list.innerHTML = works.items.map(x => `<article><svg viewBox="0 0 32 42" width="64" height="84" shape-rendering="crispEdges" style="--tie:${tie(x.id)}" aria-hidden="true"><use href="#buddy-work"/></svg><div><h2>${esc(x.title)}</h2><div class="row"><a class="btn main" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">열어 보기</a>${mine[x.id] ? `<button type="button" class="btn del" data-wdel="${esc(x.id)}">지우기</button>` : ''}</div></div></article>`).join('') || (works.open ? '<p class="empty">첫 작품을 올려 주세요</p>' : '');
 }
 async function loadWorks() {
   if (worksBusy || document.hidden) return; worksBusy = true;
@@ -40,7 +40,8 @@ $('#wform').addEventListener('submit', async e => {
   if (!url) return f.url.focus();
   b.disabled = true; b.textContent = '올리는 중';
   try {
-    const v = await worksCall({act: 'add', name: f.wname.value, title: f.title2.value, url, code: f.code.value});
+    const v = await worksCall({act: 'add', name: '참가자', title: f.title2.value, url, code: '0000'}); // 이름과 입장 번호는 묻지 않는다. 시트 코드가 받는 기본값을 보낸다
+
     keep('works-mine', {...worksMine(), [v.mine.id]: v.mine.key});
     works = v; worksBusy = false; f.url.value = f.title2.value = ''; drawWorks(); toast('작품을 올렸어요');
   } catch (x) { err.textContent = x.said ? x.message : '올라갔는지 확인하지 못했어요. 아래 목록을 보고 없으면 다시 눌러 주세요'; if (!x.said) loadWorks(); }
